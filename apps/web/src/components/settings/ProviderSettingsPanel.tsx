@@ -99,6 +99,7 @@ import { ScrollArea } from "../ui/scroll-area";
 import { Toggle, ToggleGroup } from "../ui/toggle-group";
 import { stackedThreadToast, toastManager } from "../ui/toast";
 import { AddProviderInstanceDialog } from "./AddProviderInstanceDialog";
+import { ApiKeysSettings } from "./ApiKeysSettings";
 import { useManagedPolicy } from "~/state/managedPolicy";
 import { ExpandableText } from "./ExpandableText";
 import { IntervalSecondsField } from "./IntervalSecondsField";
@@ -126,6 +127,7 @@ import {
   SettingsPageContainer,
   SettingsRow,
   SettingsSection,
+  scrollToSettingsTarget,
   useSettingsSearchTargetId,
 } from "./settingsLayout";
 import {
@@ -1159,6 +1161,17 @@ export function EnvironmentProviderSettings({
           </div>
         </SettingsGroup>
       </SettingsSection>
+
+      {canAddProvider ? (
+        <ApiKeysSettings
+          environmentId={environmentId}
+          readOnly={readOnly}
+          onOpenInstance={(instanceId) => {
+            setSelectedInstanceId(instanceId);
+            scrollToSettingsTarget(searchableSetting("providers").id, { highlight: false });
+          }}
+        />
+      ) : null}
 
       <UsageProviderSettings
         key={environmentId}

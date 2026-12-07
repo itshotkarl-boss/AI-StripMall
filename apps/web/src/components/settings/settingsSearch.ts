@@ -1165,6 +1165,13 @@ const SETTINGS_SEARCH_ITEMS = [
     ],
   },
   {
+    id: "api-keys",
+    title: msg("API keys"),
+    to: "/settings/providers",
+    searchTerms: [msg("api key anthropic openrouter openai claude codex token pay as you go")],
+    providerSettingsOnly: true,
+  },
+  {
     id: "usage-providers",
     title: msg("Usage providers"),
     to: "/settings/providers",
