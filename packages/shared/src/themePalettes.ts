@@ -1,4 +1,14 @@
-export const BUILT_IN_THEME_IDS = ["t3-chat", "grove", "ocean", "ember", "iris"] as const;
+export const BUILT_IN_THEME_IDS = [
+  "stripmall",
+  "t3-chat",
+  "grove",
+  "ocean",
+  "ember",
+  "iris",
+] as const;
+
+/** Fresh installs start on this theme, in dark mode. */
+export const DEFAULT_THEME_ID = "stripmall";
 
 export const MOBILE_DEFAULT_THEME_ID = "t3-code";
 
@@ -241,6 +251,156 @@ export const T3_CODE_DARK_THEME_COLORS: ThemeColors = {
   terminalSelection: "#343a47",
   terminalScrollbar: "#222222",
   terminalScrollbarHover: "#363636",
+};
+
+/** Typography for the StripMall theme: serif replies and greeting, like a reading app. */
+const STRIPMALL_THEME_CSS = `.group\\/draft-hero h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+[data-assistant-message] .chat-markdown {
+  font-family: var(--font-serif);
+  font-size: 1.0625em;
+  line-height: 1.65;
+}
+[data-assistant-message] .chat-markdown :is(code, pre, kbd, samp) {
+  font-family: var(--font-mono);
+}`;
+
+export const STRIPMALL_THEME: ThemeDefinition = {
+  id: "stripmall",
+  label: "StripMall",
+  appearance: "dark",
+  colors: {
+    canvas: "#262624",
+    chrome: "#262624",
+    toolbar: "#262624",
+    toolbarForeground: "#f5f4ee",
+    toolbarBorder: "#3a3935",
+    toolbarControl: "#30302e",
+    toolbarControlForeground: "#e8e6dc",
+    toolbarControlHover: "#3b3a37",
+    surface: "#30302e",
+    surfaceRaised: "#30302e",
+    surfaceOverlay: "#30302e",
+    text: "#f5f4ee",
+    textMuted: "#a6a49b",
+    border: "#3e3d39",
+    input: "#4a4943",
+    focus: "#d97757",
+    accent: "#c96442",
+    accentForeground: "#ffffff",
+    secondary: "#30302e",
+    secondaryForeground: "#e8e6dc",
+    muted: "#30302e",
+    mutedForeground: "#a6a49b",
+    placeholder: "#8f8d85",
+    secondaryLabel: "#a6a49b",
+    iconMuted: "#a6a49b",
+    error: "#e5534b",
+    errorForeground: "#ff8f87",
+    errorSurface: "#3a201d",
+    warning: "#e9a23b",
+    warningForeground: "#f0b755",
+    warningSurface: "#3a2e18",
+    update: "#d97757",
+    updateForeground: "#eb9a7a",
+    updateSurface: "#3a2a22",
+    accentSurface: "#3b3a36",
+    accentSurfaceForeground: "#f5f4ee",
+    messageSurface: "#1a1918",
+    messageForeground: "#f5f4ee",
+    messageAction: "#c96442",
+    messageActionForeground: "#ffffff",
+    messageActionHover: "#d97757",
+    codeBackground: "#1f1e1d",
+    codeForeground: "#e8e6dc",
+    searchMatchBackground: "#7a5c1f",
+    searchMatchForeground: "#f5f4ee",
+    searchMatchActiveBackground: "#e9a23b",
+    searchMatchActiveForeground: "#21180a",
+    sidebar: "#1f1e1d",
+    sidebarForeground: "#e8e6dc",
+    sidebarMutedForeground: "#a6a49b",
+    sidebarControlSurface: "#2a2927",
+    sidebarRowHover: "#2a2927",
+    sidebarRowActive: "#30302e",
+    sidebarRowSelected: "#30302e",
+    sidebarBorder: "#2e2d2a",
+    terminalBackground: "#1f1e1d",
+    terminalForeground: "#e8e6dc",
+    terminalCursor: "#d97757",
+    terminalSelection: "#4a3b33",
+    terminalScrollbar: "#3e3d39",
+    terminalScrollbarHover: "#55534d",
+  },
+  variants: {
+    light: {
+      canvas: "#faf9f5",
+      chrome: "#faf9f5",
+      toolbar: "#faf9f5",
+      toolbarForeground: "#141413",
+      toolbarBorder: "#e8e6dc",
+      toolbarControl: "#ffffff",
+      toolbarControlForeground: "#3d3d3a",
+      toolbarControlHover: "#f0eee6",
+      surface: "#ffffff",
+      surfaceRaised: "#ffffff",
+      surfaceOverlay: "#ffffff",
+      text: "#141413",
+      textMuted: "#73726c",
+      border: "#e0ded5",
+      input: "#d1cfc5",
+      focus: "#c96442",
+      accent: "#c96442",
+      accentForeground: "#ffffff",
+      secondary: "#f0eee6",
+      secondaryForeground: "#3d3d3a",
+      muted: "#f0eee6",
+      mutedForeground: "#73726c",
+      placeholder: "#8b8980",
+      secondaryLabel: "#73726c",
+      iconMuted: "#73726c",
+      error: "#dc3b2f",
+      errorForeground: "#b42318",
+      errorSurface: "#fbeae8",
+      warning: "#d98e04",
+      warningForeground: "#a15c07",
+      warningSurface: "#fbf1e0",
+      update: "#c96442",
+      updateForeground: "#a5482a",
+      updateSurface: "#f7e7df",
+      accentSurface: "#f0eee6",
+      accentSurfaceForeground: "#141413",
+      messageSurface: "#f0eee6",
+      messageForeground: "#141413",
+      messageAction: "#c96442",
+      messageActionForeground: "#ffffff",
+      messageActionHover: "#b5583a",
+      codeBackground: "#f5f4ed",
+      codeForeground: "#3d3d3a",
+      searchMatchBackground: "#ffde8b",
+      searchMatchForeground: "#21180a",
+      searchMatchActiveBackground: "#eea52b",
+      searchMatchActiveForeground: "#21180a",
+      sidebar: "#f5f4ed",
+      sidebarForeground: "#3d3d3a",
+      sidebarMutedForeground: "#73726c",
+      sidebarControlSurface: "#edebe2",
+      sidebarRowHover: "#edebe2",
+      sidebarRowActive: "#e8e6dc",
+      sidebarRowSelected: "#e8e6dc",
+      sidebarBorder: "#e5e3da",
+      terminalBackground: "#faf9f5",
+      terminalForeground: "#3d3d3a",
+      terminalCursor: "#c96442",
+      terminalSelection: "#f0d9cd",
+      terminalScrollbar: "#dad9d3",
+      terminalScrollbarHover: "#c4c2b8",
+    },
+  },
+  css: STRIPMALL_THEME_CSS,
 };
 
 export const T3_CHAT_THEME: ThemeDefinition = {
@@ -919,6 +1079,7 @@ export const IRIS_THEME: ThemeDefinition = {
 };
 
 export const BUILT_IN_THEMES: ReadonlyArray<ThemeDefinition> = [
+  STRIPMALL_THEME,
   T3_CHAT_THEME,
   GROVE_THEME,
   OCEAN_THEME,
