@@ -249,10 +249,8 @@ patchedDependencies:
   mdast-util-to-hast@13.2.1: patches/mdast-util-to-hast@13.2.1.patch
   "@alchemy.run/test@2.0.0-beta.85": patches/@alchemy.run__test@2.0.0-beta.85.patch
   "@effect/vitest@4.2.0": patches/@effect__vitest@4.2.0.patch
-  expo-widgets@58.0.29: patches/expo-widgets@58.0.29.patch
   # Android: an RNHostView without a scrolling descendant (an app bar's buttons) is no longer the
   # scroll target a Material bottom sheet picks, so sheet content can sit below its header.
-  "@expo/ui@58.0.29": patches/@expo__ui@58.0.29.patch
   "@ff-labs/fff-node@0.11.0": patches/@ff-labs__fff-node@0.11.0.patch
   # Exports the dependency-light subpaths mobile and the web diff parser import, re-measures
   # editor carets when the code font changes, stops the find bar reclaiming focus from the file,
@@ -264,12 +262,9 @@ patchedDependencies:
   # inside one otherwise hold its removal for a later mount, after its stack has moved on.
   # iOS: the frame queue's display link stays running through a few idle frames, so mappers fed by
   # scroll events no longer toggle it every vsync and halve ProMotion scrolling to 30 Hz.
-  react-native-worklets@0.14.0: patches/react-native-worklets@0.14.0.patch
   # Android: a nested WebView hands a vertical drag to its scrolling parent at the page's edge.
-  react-native-webview@14.0.1: patches/react-native-webview@14.0.1.patch
   # Android: a Compose host that requests layout in a mount (a new screen's app bar) is laid out
   # before that frame is drawn, instead of a frame later.
-  expo-modules-core@58.1.0: patches/expo-modules-core@58.1.0.patch
   # Observe the owned host exit independently of descendants retaining its stdio.
   "@muse-code/sdk@1.4.6": patches/@muse-code__sdk@1.4.6.patch
   app-builder-lib@26.16.1: patches/app-builder-lib@26.16.1.patch
@@ -296,7 +291,6 @@ patchedDependencies:
   "@zip.js/zip.js@2.25.0": patches/@zip.js__zip.js@2.25.0.patch
   # Android: a color cache hit no longer deletes and re-adds its entry, which stalled renders of
   # SVG icons on Hermes.
-  "@react-native/normalize-colors@0.88.1": patches/@react-native__normalize-colors@0.88.1.patch
   # knip --cache: plugins reading one config file overwrote each other's cached result, so warm
   # runs reported setup files and their packages unused, and a cached config ignored edits to
   # the files it imports. Config files are now loaded on every run. The cache also re-added each
